@@ -369,6 +369,8 @@
     </div>
   </div>
 
+  <audio id="star-music" src="sarki.mp3" preload="auto" loop></audio>
+
   <script>
     /* =========================================================================
        BURADAN DÜZENLEYEBİLİRSİN (Notları ve Final Mesajını buradan değiştir)
@@ -429,7 +431,7 @@
         id: 7,
         name: "Shaula",
         title: "2027???",
-        note: "Yeni yılda hep iyi hissedeceğin, kendi istediğin gibi yaşayan bir yıl senin olsun.",
+        note: "Yeni yılda hep iyi hissedeceğin, kendi istediğin gibi yaşayan bir yıl senin olsun İnci!.",
         x: 505, y: 300, r: 6.0, lx: 14, ly: -10
       }
     ];
@@ -465,6 +467,8 @@
     const modalText = document.getElementById("modal-text");
     const modalClose = document.getElementById("modal-close");
     const soundBtn = document.getElementById("sound-btn");
+
+    const starMusic = document.getElementById("star-music");
 
     const visited = new Set();
     let soundEnabled = true;
@@ -502,6 +506,9 @@
     soundBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+      if (!soundEnabled) {
+        starMusic.pause();
+      }
     });
 
     // Çizgileri oluştur
@@ -556,6 +563,14 @@
       nodeEl.classList.add("visited");
       countEl.textContent = visited.size;
       playChime(star.id, false);
+
+      if (star.id === 7) {
+        if (soundEnabled) {
+          starMusic.play().catch(() => {});
+        }
+      } else {
+        playChime(star.id, false);
+      }
 
       // İki ucu da açılan çizgileri aydınlat
       lineElements.forEach(({ el, a, b }) => {
